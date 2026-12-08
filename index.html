@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SisaKata - Setiap rasa punya cerita</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo" href="#beranda">Sisa<b>Kata</b></a>
+<button id="burger" aria-label="Buka menu">☰</button>
+<nav id="menu">
+<a href="#beranda">Beranda</a><a href="#cerita">Cerita</a><a href="#kata">Kata</a><a href="#diary">My Diary</a><a href="#mood">Mood</a><a href="#inspirasi">Inspirasi</a><a href="#quote">Quote Maker</a><a href="#favorit">Favorit</a><a href="#tentang">Tentang</a>
+</nav>
+</header>
+<main>
+<section id="beranda">
+<div class="hero">
+<h1>Setiap rasa punya cerita, setiap kata punya tempat.</h1>
+<p>Nulis apa aja yang lagi nyangkut di kepala: cerita, curhatan, kutipan, sampai mood hari ini. Semuanya kesimpen di browser kamu sendiri, jadi cuma kamu yang bisa buka.</p>
+<a class="btn" href="#cerita" id="mulai">Mulai Menulis</a>
+</div>
+<div class="ringkas" id="ringkas"></div>
+<blockquote class="kutip" id="pilihan"></blockquote>
+<h2>Tulisan terbaru</h2>
+<div class="grid" id="terbaru"></div>
+</section>
+
+<section id="cerita" hidden>
+<h2>Ruang Cerita</h2>
+<form id="f-stories" class="form" novalidate>
+<input type="hidden" name="rid">
+<input name="title" placeholder="Judul ceritanya apa?" maxlength="80">
+<textarea name="body" rows="5" placeholder="Tumpahin semuanya di sini..."></textarea>
+<div class="dua"><select name="cat" data-opt="stories"></select><select name="mood" data-opt="mood"></select></div>
+<div class="dua"><button class="btn">Simpan</button><button type="button" class="btn ghost" data-batal hidden>Batal edit</button></div>
+</form>
+<div class="cari"><input id="q-stories" placeholder="Cari judul atau isi cerita"><select id="c-stories" data-opt="stories" data-all></select></div>
+<div class="grid" id="l-stories"></div>
+</section>
+
+<section id="kata" hidden>
+<h2>Ruang Kata</h2>
+<form id="f-words" class="form" novalidate>
+<input type="hidden" name="rid">
+<textarea name="body" rows="3" placeholder="Tulis kutipanmu sendiri..."></textarea>
+<input name="by" placeholder="Siapa yang nulis? (boleh dikosongin)" maxlength="60">
+<select name="cat" data-opt="words"></select>
+<div class="dua"><button class="btn">Simpan Kutipan</button><button type="button" class="btn ghost" data-batal hidden>Batal edit</button></div>
+</form>
+<div class="cari"><input id="q-words" placeholder="Cari kutipan atau penulis"><select id="c-words" data-opt="words" data-all></select></div>
+<div class="grid" id="l-words"></div>
+</section>
+
+<section id="diary" hidden>
+<h2>My Diary</h2>
+<form id="f-diary" class="form" novalidate>
+<input type="hidden" name="rid">
+<input name="title" placeholder="Judul catatan hari ini" maxlength="80">
+<textarea name="body" rows="6" placeholder="Dear diary..."></textarea>
+<div class="dua"><input type="date" name="date"><select name="mood" data-opt="mood"></select></div>
+<div class="dua"><button class="btn">Simpan Catatan</button><button type="button" class="btn ghost" data-batal hidden>Batal edit</button></div>
+</form>
+<div class="cari satu"><input id="q-diary" placeholder="Cari di diary kamu"></div>
+<div class="grid" id="l-diary"></div>
+</section>
+
+<section id="mood" hidden>
+<h2>Mood of the Day</h2>
+<p>Hari ini lagi gimana perasaannya?</p>
+<div class="moods" id="pilihMood"></div>
+<form id="f-moods" class="moodform">
+<textarea name="note" rows="2" placeholder="Catatan singkat, boleh kosong" maxlength="200"></textarea>
+<button class="btn">Simpan Mood</button>
+</form>
+<div id="statMood"></div>
+<div class="grid" id="l-moods"></div>
+</section>
+
+<section id="inspirasi" hidden>
+<h2>Random Inspiration</h2>
+<div class="insp" id="inspBox"></div>
+<div class="baris"><button class="btn" id="btnInsp">Temukan Inspirasi</button><button class="btn ghost" id="salinInsp">Salin</button><button class="btn ghost" id="favInsp">♥ Favorit</button></div>
+</section>
+
+<section id="quote" hidden>
+<h2>Quote Maker</h2>
+<div class="qm">
+<form id="f-quote" class="form">
+<textarea id="qTeks" rows="4" placeholder="Ketik kutipannya"></textarea>
+<input id="qBy" placeholder="Nama penulis" maxlength="40">
+<div class="dua"><label>Warna latar<input type="color" id="qBg" value="#54483F"></label><label>Warna teks<input type="color" id="qFg" value="#F4EEE8"></label></div>
+<select id="qFont">
+<option value="Georgia, serif">Georgia</option>
+<option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+<option value="'Courier New', monospace">Courier</option>
+<option value="'Brush Script MT', cursive">Brush Script</option>
+<option value="Verdana, sans-serif">Verdana</option>
+</select>
+<div class="dua"><button type="button" class="btn" id="qUnduh">Unduh PNG</button><button type="reset" class="btn ghost">Reset</button></div>
+</form>
+<div id="qPrev"><p></p><small></small></div>
+</div>
+</section>
+
+<section id="favorit" hidden>
+<h2>Favorit</h2>
+<h3>Cerita</h3>
+<div class="grid" id="favCerita"></div>
+<h3>Kutipan</h3>
+<div class="grid" id="favKata"></div>
+</section>
+
+<section id="tentang" hidden>
+<div class="teks">
+<h2>Tentang SisaKata</h2>
+<p><i>Setiap rasa punya cerita, setiap kata punya tempat.</i></p>
+<h3>Kenapa namanya SisaKata?</h3>
+<p>Kadang ada kata yang udah di ujung lidah tapi gak jadi keluar. Itu sisa kata. Web ini dibikin buat nampung semuanya, biar gak numpuk di kepala.</p>
+<h3>Isinya apa aja?</h3>
+<ul><li>Ruang Cerita buat curhat dan nulis pengalaman</li><li>Ruang Kata buat nyimpen kutipan</li><li>My Diary buat catatan pribadi</li><li>Mood of the Day buat ngecek perasaan</li><li>Random Inspiration dan Quote Maker buat cari dan bikin kata-kata</li></ul>
+<h3>Dibikin pakai apa?</h3>
+<p>HTML, CSS, dan JavaScript polos. Gak ada database, gak ada backend, gak ada framework. Data disimpan di LocalStorage, jadi cuma ada di browser dan perangkat yang kamu pakai, dan bakal hilang kalau data browser dibersihin.</p>
+<h3>Siapa yang bikin?</h3>
+<p>Muhamad Rojaka, NIM 2406027, kelas A, Teknik Informatika, Institut Teknologi Garut.</p>
+</div>
+</section>
+</main>
+<footer class="bawah">Sekian jangar ach.</footer>
+<dialog id="dlg"><h3></h3><p></p><small></small><button class="btn ghost" id="tutup">Tutup</button></dialog>
+<div id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
